@@ -103,7 +103,7 @@ with gr.Blocks(title="企业知识库问答系统", theme=gr.themes.Soft()) as d
             with gr.Row():
                 user_input = gr.Textbox(
                     placeholder="请输入您的问题...",
-                    label="",
+                    label="输入问题",
                     scale=5
                 )
                 submit_btn = gr.Button("发送", variant="primary", scale=1)
