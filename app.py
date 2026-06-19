@@ -47,19 +47,13 @@ print("[系统] 初始化完成，启动 Gradio 界面")
 # ─────────────────────────────────────────────
 
 def chat(user_input: str, history: list):
-    """
-    Gradio ChatInterface 的回调函数
-    history 格式：[(用户消息, 助手消息), ...]
-    """
     if not user_input.strip():
         return history, "", ""
     
-    # 经过双层护栏的完整问答流程
     result = guardrail_pipeline(user_input, ask_rag)
     
     answer = result["answer"]
     
-    # 来源展示
     if result["sources"] and not result["blocked"]:
         sources_text = "📄 来源：" + " | ".join(set(result["sources"]))
     elif result["blocked"]:
@@ -67,7 +61,8 @@ def chat(user_input: str, history: list):
     else:
         sources_text = "📄 来源：知识库（无具体文档定位）"
     
-    history.append((user_input, answer))
+    history.append({"role": "user", "content": user_input})
+    history.append({"role": "assistant", "content": answer})
     return history, "", sources_text
 
 
